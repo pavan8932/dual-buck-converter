@@ -1,0 +1,11 @@
+* TEST 3: input ramps 0 -> 12 V -> 0, finds start / stop voltages
+.include board.inc
+V1 in 0 PWL(0 0 5m 8.5 25m 10.5 35m 10.5 60m 8 65m 0) Rser=0.05
+B1 V5 0 I=0.5*limit(V(V5)/1,0,1)
+B2 V33 0 I=0.5*limit(V(V33)/1,0,1)
+.tran 0 65m 0 200n
+.meas tran Start_at_chip FIND V(V12) WHEN V(XU1:on)=0.5 RISE=1
+.meas tran Start_at_J1 FIND V(in) WHEN V(XU1:on)=0.5 RISE=1
+.meas tran Stop_at_chip FIND V(V12) WHEN V(XU1:on)=0.5 FALL=1
+.meas tran Stop_at_J1 FIND V(in) WHEN V(XU1:on)=0.5 FALL=1
+.end

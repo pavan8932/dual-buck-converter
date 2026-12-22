@@ -1,0 +1,58 @@
+* Behavioural TPS54202 switching model, built from TI datasheet SLVSD26C typical values.
+* NOT TI's model. ASSUMED (not published by TI): Rz, Cz, Cp, Ro, GMPS, slope.
+* Not modelled: hiccup, thermal shutdown, spread spectrum, gate-drive/switching/dead-time loss.
+* Pin order = real pin numbers: 1 GND, 2 SW, 3 VIN, 4 FB, 5 EN, 6 BOOT
+.subckt TPS54202 GND SW VIN FB EN BOOT
+.param VREF=0.596 GMPS=5 ILIM=3.2 ISKIP=0.3
+* enable: 1.21 V rising / 1.19 V falling, 0.7 uA pull-up + 1.55 uA hysteresis current
+A1 EN 0 0 0 0 0 enok 0 SCHMITT Vt=1.2 Vh=0.01 Trise=50n
+A2 VIN 0 0 0 0 0 uvok 0 SCHMITT Vt=3.95 Vh=0.25 Trise=50n
+A3 enok uvok 0 0 0 0 on 0 AND Trise=50n
+B1 0 EN I=(0.7u+1.55u*V(on))*limit(V(VIN)/2,0,1)
+R1 EN 0 1G
+B2 VIN GND I=45u*V(on)
+* 5 ms soft start
+C1 ss 0 1n
+B3 0 ss I={1n*VREF/5m}*V(on)*limit((1-V(ss))*20,0,1)
+R5 ss 0 1G
+S2 ss 0 off 0 DIS
+.model DIS SW(Ron=1k Roff=1G Vt=0.5 Vh=-0.3)
+B4 ref 0 V=min(V(ss),VREF)
+* error amplifier 240 uA/V
+B5 0 comp I=limit(240u*(V(ref)-V(FB,GND)),-25u,25u)
+R2 comp 0 8Meg
+R3 comp cz 40k
+C2 cz 0 1n
+C3 comp 0 10p
+D1 comp hi DC1
+V1 hi 0 {ILIM/GMPS+0.05}
+D2 0 comp DC1
+.model DC1 D(Ron=100 Roff=1G Vfwd=0)
+* 500 kHz clock, 110 ns minimum on-time, peak-current control, pulse skip
+V2 clk 0 PULSE(0 1 0 5n 5n 105n 2u)
+V3 ramp 0 PULSE(0 1 0 1.98u 10n 1n 2u)
+B6 skin 0 V=V(comp)*GMPS-ISKIP
+A13 skin 0 0 0 0 0 skok 0 SCHMITT Vt=0 Vh=5m Trise=20n
+A4 clk skok on 0 0 0 set 0 AND Trise=3n
+B7 trip 0 V=I(Vhs)-limit(V(comp)*GMPS,ISKIP,ILIM)+0.3*V(ramp)
+A5 trip 0 0 0 0 0 cmp 0 SCHMITT Vt=0 Vh=1m Trise=3n
+A6 clk 0 0 0 0 nclk 0 0 BUF Trise=3n
+A7 cmp nclk 0 0 0 0 rs1 0 AND Trise=3n
+A8 on 0 0 0 0 off 0 0 BUF Trise=3n
+A9 rs1 off 0 0 0 0 rst 0 OR Trise=3n
+A10 set rst 0 0 0 0 q 0 SRFLOP Trise=3n
+* bootstrap must be charged for the high-side FET to turn on
+B8 bst 0 V=V(BOOT,SW)
+A11 bst 0 0 0 0 0 bok 0 SCHMITT Vt=2.05 Vh=0.05 Trise=50n
+A12 q bok 0 0 0 0 g 0 AND Trise=5n
+B9 vcc 0 V=min(5,V(VIN))*V(on)
+D3 vcc BOOT DBT
+.model DBT D(Ron=5 Roff=100Meg Vfwd=0.3)
+R4 BOOT SW 100k
+* power stage
+Vhs VIN d 0
+S1 d SW g 0 HS
+.model HS SW(Ron=148m Roff=10Meg Vt=0.5 Vh=-0.3)
+D4 GND SW LS
+.model LS D(Ron=78m Roff=10Meg Vfwd=0)
+.ends

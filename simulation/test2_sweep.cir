@@ -1,0 +1,14 @@
+* TEST 2: input 10/12/14 V  x  load 0.01/0.25/0.5 A per output
+.include board.inc
+V1 in 0 PWL(0 0 100u {VS}) Rser=0.05
+B1 V5 0 I=IL*limit(V(V5)/1,0,1)
+B2 V33 0 I=IL*limit(V(V33)/1,0,1)
+.step param VS list 10 12 14
+.step param IL list 0.01 0.25 0.5
+.param T1=11m T2=12m
+.tran 0 12m 0 100n
+.meas tran Vout_5V AVG V(V5) FROM {T1} TO {T2}
+.meas tran Vout_3V3 AVG V(V33) FROM {T1} TO {T2}
+.meas tran Ripple_5V PP V(V5) FROM {T1} TO {T2}
+.meas tran Ripple_3V3 PP V(V33) FROM {T1} TO {T2}
+.end

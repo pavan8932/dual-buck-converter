@@ -1,0 +1,10 @@
+* TEST 5: + and - swapped at J1
+.include board.inc
+V1 in 0 PWL(0 0 100u -12) Rser=0.05
+R91 V5 0 10
+R92 V33 0 6.6
+.tran 0 3m 0 1u
+.meas tran Board_rail MIN V(V12)
+.meas tran Max_5V MAX V(V5)
+.meas tran Iin MAX abs(I(V1)) FROM 1m TO 3m
+.end

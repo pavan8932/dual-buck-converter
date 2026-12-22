@@ -1,0 +1,11 @@
+* TEST 4: both loads jump 0.1 A -> 0.5 A -> 0.1 A (INDICATIVE: loop compensation is assumed)
+.include board.inc
+V1 in 0 PWL(0 0 100u 12) Rser=0.05
+I1 V5 0 PWL(0 0 6m 0 6.1m 0.1 10m 0.1 10.001m 0.5 11m 0.5 11.001m 0.1)
+I2 V33 0 PWL(0 0 6m 0 6.1m 0.1 10m 0.1 10.001m 0.5 11m 0.5 11.001m 0.1)
+.tran 0 12m 0 100n
+.meas tran Min_5V MIN V(V5) FROM 9.9m TO 11.9m
+.meas tran Max_5V MAX V(V5) FROM 9.9m TO 11.9m
+.meas tran Min_3V3 MIN V(V33) FROM 9.9m TO 11.9m
+.meas tran Max_3V3 MAX V(V33) FROM 9.9m TO 11.9m
+.end
