@@ -2,7 +2,7 @@
 
 A small two-layer PCB that converts a 12 V input into two regulated outputs, 5 V and 3.3 V, at up to 0.5 A each. It uses two TPS54202 synchronous buck regulators and was designed in KiCad 9 as an EPD course project.
 
-![3D view of the board](board_3d.png)
+![3D view of the board](dual_buck_3d.png)
 
 > **Status:** the design passes KiCad's ERC and DRC with 0 errors and has been simulated in LTspice. The board has not been built or bench-tested yet.
 
@@ -208,7 +208,7 @@ Keep `board.inc` and `tps54202.lib` in the same folder, because every test uses 
 
 | Top | Back |
 |---|---|
-| ![Top side](board_top.png) | ![Back side](board_back.png) |
+| ![Top side](dual_buck_front.png) | ![Back side](dual_buck_back.png) |
 
 ## Project files
 
