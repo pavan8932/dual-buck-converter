@@ -2059,7 +2059,7 @@
 		)
 		(uuid "3b43dcab-ff34-4078-baed-6127c0d5adb1")
 	)
-	(text "UVLO: start ≈ 9.4 V, stop ≈ 8.8 V"
+	(text "UVLO: start ≈ 9.2 V, stop ≈ 8.1 V"
 		(exclude_from_sim no)
 		(at 35.56 83.82 0)
 		(effects
