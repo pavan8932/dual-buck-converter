@@ -18,3 +18,8 @@ _autosave-*
 simulation/*.log
 simulation/OPEN_TESTS.log
 simulation/notshowing graph.jpeg
+
+# Kept local only
+PAVAN_*.pdf
+PAVAN_*.xlsx
+simulation/OPEN_TESTS.bat
