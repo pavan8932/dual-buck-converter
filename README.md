@@ -216,8 +216,6 @@ Keep `board.inc` and `tps54202.lib` in the same folder, because every test uses 
 | `dual_buck.kicad_sch` | Schematic |
 | `dual_buck.kicad_pcb` | PCB layout |
 | `schematic.pdf`, `schematic.png` | Schematic as a PDF and an image |
-| `PAVAN_23f3100013_BOM.xlsx` | Bill of materials with DigiKey India prices |
-| `PROJECT_MEMORY.md` | Version history, decisions, known issues and to-do list |
 | `gerbers/` | Manufacturing files |
 | `simulation/` | LTspice tests |
 | `m3_leg_10mm.wrl` | 3D model of the mounting legs |
