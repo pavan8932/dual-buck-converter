@@ -1,0 +1,18 @@
+* TEST 1: 12 V in, 0.5 A on both outputs, start-up and steady state
+.include board.inc
+V1 in 0 PWL(0 0 100u 12) Rser=0.05
+B1 V5 0 I=0.5*limit(V(V5)/1,0,1)
+B2 V33 0 I=0.5*limit(V(V33)/1,0,1)
+.param T1=11m T2=12m
+.tran 0 12m 0 100n
+.meas tran Vout_5V AVG V(V5) FROM {T1} TO {T2}
+.meas tran Vout_3V3 AVG V(V33) FROM {T1} TO {T2}
+.meas tran Ripple_5V PP V(V5) FROM {T1} TO {T2}
+.meas tran Ripple_3V3 PP V(V33) FROM {T1} TO {T2}
+.meas tran Vin_chip AVG V(V12) FROM {T1} TO {T2}
+.meas tran Iin AVG -I(V1) FROM {T1} TO {T2}
+.meas tran IL1_peak MAX I(L1) FROM {T1} TO {T2}
+.meas tran IL2_peak MAX I(L2) FROM {T1} TO {T2}
+.meas tran Max_5V MAX V(V5)
+.meas tran Max_3V3 MAX V(V33)
+.end
