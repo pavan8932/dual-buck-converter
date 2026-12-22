@@ -59,8 +59,6 @@ The trade-offs are more components, a more careful PCB layout, and some switchin
 
 A sharper version is in [schematic.pdf](schematic.pdf).
 
-> **Note:** the UVLO text on the schematic (start 9.4 V, stop 8.8 V) counts the EN pin current of only one regulator. With both connected, the values at the +12V rail are about 9.2 V and 8.1 V.
-
 ## How it works
 
 ```mermaid
